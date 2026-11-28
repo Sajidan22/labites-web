@@ -1,0 +1,11 @@
+<?php
+declare(strict_types=1);
+$pageTitle = 'Dashboard'; $activePage = 'dashboard';
+require_once __DIR__ . '/auth.php'; require_admin();
+$productCount = (int) $conn->query("SELECT COUNT(*) AS total FROM products")->fetch_assoc()['total'];
+$availableCount = (int) $conn->query("SELECT COUNT(*) AS total FROM products WHERE status_po = 'tersedia'")->fetch_assoc()['total'];
+$orderCount = (int) $conn->query('SELECT COUNT(*) AS total FROM orders')->fetch_assoc()['total'];
+$pendingCount = (int) $conn->query("SELECT COUNT(*) AS total FROM orders WHERE status_pesanan = 'menunggu'")->fetch_assoc()['total'];
+$recent = $conn->query('SELECT kode_pesanan, nama_pelanggan, total_harga, status_pesanan, tanggal_pesan FROM orders ORDER BY tanggal_pesan DESC LIMIT 5')->fetch_all(MYSQLI_ASSOC);
+require __DIR__ . '/header.php';
+?><section class="stats"><div class="stat-card"><span>Total produk</span><strong><?= $productCount ?></strong><small><?= $availableCount ?> sedang tersedia</small></div><div class="stat-card accent"><span>Pesanan masuk</span><strong><?= $orderCount ?></strong><small><?= $pendingCount ?> perlu ditinjau</small></div><div class="stat-card"><span>Status hari ini</span><strong><?= $pendingCount ?></strong><small>pesanan menunggu</small></div></section><section class="content-card"><div class="card-heading"><div><p class="eyebrow">Latest activity</p><h2>Pesanan terbaru</h2></div><a class="button outline" href="orders.php">Lihat semua</a></div><div class="table-wrap"><table><thead><tr><th>Kode</th><th>Pelanggan</th><th>Total</th><th>Status</th><th>Tanggal</th></tr></thead><tbody><?php if (!$recent): ?><tr><td colspan="5" class="empty-cell">Belum ada pesanan masuk.</td></tr><?php else: foreach ($recent as $order): ?><tr><td><strong><?= admin_e($order['kode_pesanan']) ?></strong></td><td><?= admin_e($order['nama_pelanggan']) ?></td><td><?= admin_money($order['total_harga']) ?></td><td><span class="status <?= admin_e($order['status_pesanan']) ?>"><?= admin_e(ucfirst($order['status_pesanan'])) ?></span></td><td><?= admin_e(date('d M Y, H:i', strtotime($order['tanggal_pesan']))) ?></td></tr><?php endforeach; endif; ?></tbody></table></div></section><?php require __DIR__ . '/footer.php';

@@ -1,0 +1,429 @@
+/* ==============================
+   DASHBOARD LABITES
+   ============================== */
+
+:root {
+    --olive: #2D371D;
+    --lime: #D2DB76;
+    --ivory: #F7F6EE;
+    --white: #FFFFFF;
+    --text: #30352A;
+    --muted: #85897D;
+    --border: #E9E9DF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+}
+
+/* Layout utama */
+.dashboard-container {
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    padding: 28px 20px;
+    background: var(--olive);
+    color: var(--white);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0 35px;
+    width: 100%;
+}
+
+.sidebar-header img {
+    width: 100%;    
+    max-width: 210px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    margin: 0 auto;
+}
+
+.sidebar-header h2 {
+    font-size: 21px;
+    letter-spacing: 2px;
+}
+
+.sidebar-header p {
+    margin-top: 5px;
+    color: var(--lime);
+    font-size: 11px;
+}
+
+.sidebar-menu {
+    list-style: none;
+}
+
+.sidebar-menu li {
+    margin-bottom: 9px;
+}
+
+.sidebar-menu a {
+    display: block;
+    padding: 13px 15px;
+    color: #E7E9DF;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background: var(--lime);
+    color: var(--olive);
+}
+
+.sidebar-menu .menu-label {
+    margin: 25px 0 12px 12px;
+    color: #AEB69B;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Konten utama */
+.main-content {
+    margin-left: 250px;
+    padding: 30px 35px;
+    transition: margin-left 0.3s ease;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.menu-toggle {
+    border: none;
+    background: var(--white);
+    color: var(--olive);
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.topbar h1 {
+    font-size: 24px;
+}
+
+.topbar p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    padding: 10px 15px;
+    border-radius: 12px;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--lime);
+    color: var(--olive);
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.user-profile strong {
+    display: block;
+    font-size: 13px;
+}
+
+.user-profile small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Sambutan */
+.welcome-card {
+    padding: 28px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    background: var(--olive);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-card h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.welcome-card p {
+    color: #D8DDCC;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Kartu statistik */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 23px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-card h3 {
+    margin-top: 13px;
+    font-size: 27px;
+    color: var(--olive);
+}
+
+.stat-card p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Panel konten */
+.content-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.content-panel h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.content-panel p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Menu yang belum tersedia */
+.coming-soon {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Tombol */
+.btn-logout {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 11px 17px;
+    background: var(--lime);
+    color: var(--olive);
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Overlay mobile */
+.sidebar-overlay {
+    display: none;
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 25px 20px;
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 999;
+    }
+}
+
+@media (max-width: 600px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+
+    .user-profile {
+        padding: 8px;
+    }
+
+    .user-profile small {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+}
+
+/* Sidebar toggle untuk laptop dan desktop */
+@media (min-width: 901px) {
+    .sidebar.collapsed {
+        transform: translateX(-100%);
+    }
+
+    .main-content.expanded {
+        margin-left: 0;
+    }
+}
+/* ==============================
+   FORM KELOLA STOK
+============================== */
+
+.stock-form {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 160px;
+}
+
+.stock-form select,
+.stock-form input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 12px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.stock-form select:focus,
+.stock-form input:focus {
+    border-color: var(--olive);
+}
+
+.stock-form button {
+    background: var(--olive);
+    color: white;
+    border: none;
+    padding: 9px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.stock-form button:hover {
+    background: #46552D;
+}
+
+/* ==============================
+   RIWAYAT STOK LABITES
+============================== */
+
+.stock-history-container {
+    width: 100%;
+    overflow-x: auto;
+    background: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.stock-history-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    background: #FFFFFF;
+}
+
+.stock-history-table th {
+    background: #F3F4EA;
+    color: var(--olive);
+    padding: 14px 12px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+}
+
+.stock-history-table td {
+    padding: 13px 12px;
+    font-size: 13px;
+    color: #444B3A;
+    border-bottom: 1px solid #EEEEEA;
+    vertical-align: middle;
+}
+
+.stock-history-table tbody tr:hover {
+    background: #FAFAF5;
+}
+
+.stock-history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.stock-history-table .history-empty {
+    text-align: center;
+    padding: 30px;
+    color: #888888;
+}

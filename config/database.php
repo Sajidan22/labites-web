@@ -25,4 +25,29 @@ try {
     exit('Koneksi database gagal.');
 }
 
+/** Ensure the payment workflow can run on an existing installation too. */
+function ensure_payment_schema(mysqli $conn): void
+{
+    $conn->query("CREATE TABLE IF NOT EXISTS payment_settings (
+        id TINYINT UNSIGNED NOT NULL DEFAULT 1,
+        nama_bank VARCHAR(100) NULL,
+        nomor_rekening VARCHAR(100) NULL,
+        atas_nama VARCHAR(120) NULL,
+        qris_image VARCHAR(255) NULL,
+        catatan TEXT NULL,
+        updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        PRIMARY KEY (id)
+    ) ENGINE=InnoDB");
+    $conn->query("INSERT IGNORE INTO payment_settings (id) VALUES (1)");
+
+    $columns = [];
+    $result = $conn->query('SHOW COLUMNS FROM orders');
+    while ($column = $result->fetch_assoc()) $columns[$column['Field']] = true;
+    if (!isset($columns['alamat_pengiriman'])) $conn->query("ALTER TABLE orders ADD COLUMN alamat_pengiriman TEXT NULL AFTER no_wa");
+    if (!isset($columns['status_pembayaran'])) $conn->query("ALTER TABLE orders ADD COLUMN status_pembayaran ENUM('belum_bayar','menunggu_verifikasi','terverifikasi','ditolak') NOT NULL DEFAULT 'belum_bayar' AFTER status_pesanan");
+    if (!isset($columns['bukti_pembayaran'])) $conn->query("ALTER TABLE orders ADD COLUMN bukti_pembayaran VARCHAR(255) NULL AFTER status_pembayaran");
+}
+
+ensure_payment_schema($conn);
+
 // Gunakan $conn->prepare(...) untuk seluruh query yang menerima input pengguna.

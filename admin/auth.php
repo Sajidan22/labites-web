@@ -52,6 +52,14 @@ function admin_money(float|int|string $value): string
     return 'Rp ' . number_format((float) $value, 0, ',', '.');
 }
 
+function admin_categories(mysqli $conn, bool $activeOnly = false): array
+{
+    $sql = 'SELECT id, nama, slug, deskripsi, aktif FROM categories';
+    if ($activeOnly) $sql .= ' WHERE aktif = 1';
+    $sql .= ' ORDER BY nama ASC';
+    return $conn->query($sql)->fetch_all(MYSQLI_ASSOC);
+}
+
 function save_product_image(array $file, ?string $oldFile = null): ?string
 {
     if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
@@ -84,4 +92,19 @@ function remove_product_image(?string $filename): void
     if ($filename && is_file(__DIR__ . '/../assets/images/' . basename($filename))) {
         unlink(__DIR__ . '/../assets/images/' . basename($filename));
     }
+}
+
+function save_payment_qr(array $file, ?string $oldFile = null): ?string
+{
+    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) return $oldFile;
+    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || ($file['size'] ?? 0) > 5 * 1024 * 1024) throw new RuntimeException('QRIS harus berupa gambar maksimal 5 MB.');
+    $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+    if (!isset($allowed[$mime]) || @getimagesize($file['tmp_name']) === false) throw new RuntimeException('Format QRIS harus JPG, PNG, atau WEBP.');
+    $directory = __DIR__ . '/../assets/images';
+    if (!is_dir($directory) && !mkdir($directory, 0755, true)) throw new RuntimeException('Folder upload tidak dapat dibuat.');
+    $filename = 'qris-' . bin2hex(random_bytes(12)) . '.' . $allowed[$mime];
+    if (!move_uploaded_file($file['tmp_name'], $directory . '/' . $filename)) throw new RuntimeException('QRIS gagal disimpan.');
+    if ($oldFile && is_file($directory . '/' . basename($oldFile))) unlink($directory . '/' . basename($oldFile));
+    return $filename;
 }

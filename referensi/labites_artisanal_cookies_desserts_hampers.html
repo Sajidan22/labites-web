@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LABITES — Bite The Joy | Artisanal Cookies, Desserts & Hampers</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Luxury Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration matching LABITES Brand Palette -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            olive: {
+              DEFAULT: '#2A351E',
+              dark: '#1E2615',
+              light: '#3A472B',
+              muted: '#5C6354',
+            },
+            pistachio: {
+              DEFAULT: '#D5E288',
+              hover: '#C6D66E',
+              soft: '#E6EEB5',
+            },
+            cream: {
+              DEFAULT: '#FAF8F3',
+              sand: '#F1ECE1',
+              warm: '#E8E0D0',
+            },
+            charcoal: '#22261E',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 20px 50px -15px rgba(42, 53, 30, 0.08)',
+            card: '0 10px 30px -10px rgba(42, 53, 30, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Refined Micro-interactions */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4C9B8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2A351E;
+    }
+
+    .glass-nav {
+      background: rgba(42, 53, 30, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .product-card-img {
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .product-card:hover .product-card-img {
+      transform: scale(1.06);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-reveal {
+      animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-pistachio selection:text-olive-dark overflow-x-hidden">
+
+  <!-- ==================== STICKY GLASSMORPHISM NAVBAR ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-pistachio/15 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between">
+      
+      <!-- Custom SVG LABITES Brand Logo (faithful to user's logo with bite mark on 'L') -->
+      <a href="#beranda" class="group flex items-center focus:outline-none" aria-label="LABITES Home">
+        <svg class="h-11 sm:h-12 w-auto" viewBox="0 0 265 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- LABITES Wordmark with Bite Mark on L -->
+          <text x="2" y="42" fill="#D5E288" font-family="Georgia, serif" font-weight="900" font-size="42" letter-spacing="2.5">LABITES</text>
+          <!-- Two overlapping bite scallops on left edge of 'L' matching the brand logo -->
+          <circle cx="3.5" cy="24" r="4.2" fill="#2A351E"/>
+          <circle cx="3.5" cy="31" r="4.2" fill="#2A351E"/>
+          <!-- Registered symbol -->
+          <circle cx="238" cy="14" r="6.5" stroke="#D5E288" stroke-width="1.4"/>
+          <text x="234.8" y="17.2" fill="#D5E288" font-family="sans-serif" font-weight="700" font-size="9">R</text>
+          <!-- Signature horizontal line -->
+          <line x1="2" y1="49" x2="230" y2="49" stroke="#D5E288" stroke-width="1.8"/>
+          <!-- Tagline right-aligned -->
+          <text x="142" y="62" fill="#D5E288" font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="9.5" letter-spacing="2.8">BITE THE JOY</text>
+        </svg>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-cream/85">
+        <a href="#beranda" class="hover:text-pistachio transition-colors">Beranda</a>
+        <a href="#tentang" class="hover:text-pistachio transition-colors">Tentang Kami</a>
+        <a href="#katalog" class="hover:text-pistachio transition-colors">Katalog & Hampers</a>
+        <a href="#alur-po" class="hover:text-pistachio transition-colors">Alur Pre-Order</a>
+        <a href="#kemitraan" class="hover:text-pistachio transition-colors">Corporate Hampers</a>
+        <a href="#testimoni" class="hover:text-pistachio transition-colors">Testimoni</a>
+      </nav>
+
+      <!-- Action Buttons: Cart Drawer & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <button
+          onclick="toggleCartDrawer(true)"
+          class="relative inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-pistachio text-olive-dark font-semibold text-xs sm:text-sm hover:bg-pistachio-hover transition-all shadow-sm active:scale-95"
+          aria-label="Buka Keranjang Pre-Order"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Keranjang PO</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-olive text-pistachio text-xs font-bold">
+            0
+          </span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          class="lg:hidden p-2.5 rounded-xl text-pistachio hover:bg-olive-light/50 transition-colors"
+          aria-label="Menu Navigasi"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-olive-dark border-t border-pistachio/15 px-6 py-5 space-y-3">
+      <a href="#beranda" onclick="toggleMobileMenu()" class="block py-2 text-cream/90 hover:text-pistachio font-medium">Beranda</a>
+      <a href="#tentang" onclick="toggleMobileMenu()" class="block py-2 text-cream/90 hover:text-pistachio font-medium">Tentang Kami</a>
+      <a href="#katalog" onclick="toggleMobileMenu()" class="block py-2 text-cream/90 hover:text-pistachio font-medium">Katalog & Hampers</a>
+      <a href="#alur-po" onclick="toggleMobileMenu()" class="block py-2 text-cream/90 hover:text-pistachio font-medium">Alur Pre-Order</a>
+      <a href="#kemitraan" onclick="toggleMobileMenu()" class="block py-2 text-cream/90 hover:text-pistachio font-medium">Corporate Hampers</a>
+      <a href="#testimoni" onclick="toggleMobileMenu()" class="block py-2 text-cream/90 hover:text-pistachio font-medium">Testimoni</a>
+    </div>
+  </header>
+
+  <!-- ==================== 1. EDITORIAL HERO SECTION ==================== -->
+  <section id="beranda" class="relative bg-olive pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden">
+    <!-- Subtle Decorative Botanical Glow -->
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-pistachio/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-olive-dark/80 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-6 space-y-7 animate-reveal">
+          <!-- Batch Status Pill -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-olive-dark/80 border border-pistachio/30 text-pistachio text-xs font-medium tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-pistachio animate-pulse"></span>
+            <span>BATCH PRE-ORDER MINGGU INI: DIBUKA</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-cream leading-[1.12] tracking-tight">
+            Baked Fresh to Order,
+            <span class="block italic text-pistachio mt-1">Crafted with Joy.</span>
+          </h1>
+
+          <p class="text-cream/80 text-base sm:text-lg leading-relaxed max-w-xl font-light">
+            Koleksi <strong class="font-medium text-cream">kue kering artisan</strong>, <strong class="font-medium text-cream">dessert premium</strong>, dan <strong class="font-medium text-cream">hampers eksklusif</strong> yang dipanggang khusus sesuai pesanan Anda. Tanpa stok lama, hanya keharuman mentega pilihan di setiap gigitan.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <a
+              href="#katalog"
+              class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-pistachio text-olive-dark font-semibold text-sm tracking-wide hover:bg-pistachio-hover transition-all shadow-lg shadow-black/20"
+            >
+              <span>Jelajahi Katalog</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a
+              href="#alur-po"
+              class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full border border-pistachio/40 text-cream hover:bg-pistachio/10 font-medium text-sm tracking-wide transition-all"
+            >
+              <span>Cara Pre-Order</span>
+            </a>
+          </div>
+
+          <!-- Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-pistachio/15 max-w-lg">
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-pistachio">100%</p>
+              <p class="text-xs text-cream/70 mt-0.5">Fresh Baked H-1</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-pistachio">Premium</p>
+              <p class="text-xs text-cream/70 mt-0.5">Wisman & Belgian Butter</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-pistachio">4.9 ★</p>
+              <p class="text-xs text-cream/70 mt-0.5">Kepuasan Pelanggan</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Collage Column -->
+        <div class="lg:col-span-6">
+          <div class="grid grid-cols-12 gap-4 items-center">
+            <!-- Main Large Editorial Image -->
+            <div class="col-span-7 relative group">
+              <div class="aspect-[4/5] rounded-3xl overflow-hidden border border-pistachio/25 shadow-2xl">
+                <img
+                  src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.src='https://placehold.co/600x750/1E2615/D5E288?text=Labites+Artisan+Cookies'"
+                  alt="Artisanal Cookies Labites"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+              <!-- Floating Badge -->
+              <div class="absolute -bottom-5 -left-4 sm:-left-6 bg-cream text-charcoal px-5 py-3.5 rounded-2xl shadow-editorial border border-cream-warm">
+                <p class="text-[11px] uppercase tracking-widest text-olive-muted font-semibold">Signature Recipe</p>
+                <p class="font-serif text-lg font-bold text-olive">Nastar & Artisan Cookies</p>
+              </div>
+            </div>
+
+            <!-- Stacked Secondary Images -->
+            <div class="col-span-5 space-y-4">
+              <div class="aspect-square rounded-3xl overflow-hidden border border-pistachio/25 shadow-xl group">
+                <img
+                  src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=85"
+                  onerror="this.src='https://placehold.co/500x500/1E2615/D5E288?text=Artisan+Cheesecake'"
+                  alt="Strawberry Jam Cheesecake Labites"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+              <div class="aspect-[4/4.3] rounded-3xl overflow-hidden border border-pistachio/25 shadow-xl relative group">
+                <img
+                  src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=85"
+                  onerror="this.src='https://placehold.co/500x550/1E2615/D5E288?text=Exclusive+Hampers'"
+                  alt="Exclusive Gift Hampers Labites"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-olive-dark/80 via-transparent to-transparent flex items-end p-4">
+                  <p class="text-xs font-medium text-pistachio tracking-wide">Curated Gift Hampers</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. TENTANG LABITES (BRAND STORY) ==================== -->
+  <section id="tentang" class="py-20 sm:py-28 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        <!-- Left Image Frame -->
+        <div class="lg:col-span-5 relative">
+          <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-editorial border border-cream-warm">
+            <img
+              src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=85"
+              onerror="this.src='https://placehold.co/600x750/F1ECE1/2A351E?text=Labites+Kitchen'"
+              alt="Proses Pembuatan Kue Artisan Labites"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="hidden sm:block absolute -right-6 bottom-8 bg-olive text-cream p-6 rounded-2xl shadow-xl max-w-[230px] border border-pistachio/20">
+            <p class="font-serif italic text-xl text-pistachio leading-snug">"Bite The Joy in every handcrafted jar."</p>
+            <p class="text-xs text-cream/70 mt-2">— Dapur Artisan Labites</p>
+          </div>
+        </div>
+
+        <!-- Right Editorial Story -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-olive-muted">
+            <span class="w-8 h-[2px] bg-olive"></span>
+            <span>Tentang Labites</span>
+          </div>
+
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-olive leading-tight">
+            Kehangatan Dapur Rumah dengan Standar Kualitas Butik.
+          </h2>
+
+          <p class="text-olive-muted text-base sm:text-lg leading-relaxed">
+            Berawal dari kecintaan meracik kue kering dan dessert untuk orang terdekat, <strong class="text-olive font-semibold">Labites</strong> hadir dengan filosofi sederhana: kue terbaik adalah kue yang baru saja keluar dari oven saat dipesan.
+          </p>
+          <p class="text-olive-muted text-base leading-relaxed">
+            Kami menerapkan sistem <strong class="text-olive font-semibold">Pre-Order (PO)</strong> secara eksklusif agar setiap toples nastar, cookies, maupun cheesecake tidak pernah tersimpan lama di rak. Setiap adonan dibuat dalam jumlah terbatas (*small-batch*) menggunakan mentega pilihan, selai buah asli buatan sendiri, dan dikemas elegan untuk hantaran berkesan.
+          </p>
+
+          <!-- 3 Core Pillars -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-4">
+            <div class="p-5 rounded-2xl bg-cream-sand/80 border border-cream-warm">
+              <div class="w-10 h-10 rounded-xl bg-olive text-pistachio flex items-center justify-center mb-3.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-olive">Bahan Pilihan</h3>
+              <p class="text-xs text-olive-muted mt-1 leading-relaxed">Mentega premium, selai nanas & stroberi homemade tanpa pengawet.</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-cream-sand/80 border border-cream-warm">
+              <div class="w-10 h-10 rounded-xl bg-olive text-pistachio flex items-center justify-center mb-3.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-olive">Fresh Sistem PO</h3>
+              <p class="text-xs text-olive-muted mt-1 leading-relaxed">Dipanggang H-1 sebelum pengiriman demi tekstur renyah & lumer maksimal.</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-cream-sand/80 border border-cream-warm">
+              <div class="w-10 h-10 rounded-xl bg-olive text-pistachio flex items-center justify-center mb-3.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-olive">Hampers Elegan</h3>
+              <p class="text-xs text-olive-muted mt-1 leading-relaxed">Kemasan hardbox eksklusif, pita satin, dan kartu ucapan personal.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. INTERACTIVE KATALOG & HAMPERS ==================== -->
+  <section id="katalog" class="py-20 sm:py-28 bg-cream-sand/60 border-y border-cream-warm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      
+      <!-- Section Header & Category Filter Tabs -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-olive-muted mb-3">
+            <span class="w-8 h-[2px] bg-olive"></span>
+            <span>Menu & Koleksi</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-olive">
+            Katalog Kue, Dessert & Hampers
+          </h2>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div id="category-filters" class="flex flex-wrap gap-2">
+          <button
+            onclick="filterProducts('Semua')"
+            data-category="Semua"
+            class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-olive text-pistachio shadow-sm"
+          >
+            Semua Menu
+          </button>
+          <button
+            onclick="filterProducts('Kue Kering')"
+            data-category="Kue Kering"
+            class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-cream text-olive hover:bg-olive/10 border border-cream-warm"
+          >
+            Kue Kering
+          </button>
+          <button
+            onclick="filterProducts('Dessert')"
+            data-category="Dessert"
+            class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-cream text-olive hover:bg-olive/10 border border-cream-warm"
+          >
+            Dessert & Cake
+          </button>
+          <button
+            onclick="filterProducts('Hampers')"
+            data-category="Hampers"
+            class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-cream text-olive hover:bg-olive/10 border border-cream-warm"
+          >
+            Hampers & Gift Box
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Grid (Rendered dynamically via JS) -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+        <!-- Cards injected by script -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 4. ALUR PRE-ORDER EKSKLUSIF ==================== -->
+  <section id="alur-po" class="py-20 sm:py-28 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-olive-muted">Transparan & Terjadwal</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-olive mt-2">
+          Alur Pemesanan Pre-Order
+        </h2>
+        <p class="text-olive-muted text-sm sm:text-base mt-3">
+          Empat langkah mudah memastikan kue kering, dessert, maupun paket hampers Anda tiba dalam kondisi paling segar.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Step 1 -->
+        <div class="relative p-7 rounded-3xl bg-cream-sand/70 border border-cream-warm hover:border-olive/30 transition-all">
+          <span class="font-serif text-5xl font-bold text-olive/15">01</span>
+          <h3 class="font-serif text-2xl font-bold text-olive mt-2">Pilih Menu & Batch</h3>
+          <p class="text-sm text-olive-muted mt-2 leading-relaxed">
+            Pilih varian kue kering, dessert, atau hampers favorit langsung dari katalog dan tentukan tanggal pengiriman.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative p-7 rounded-3xl bg-cream-sand/70 border border-cream-warm hover:border-olive/30 transition-all">
+          <span class="font-serif text-5xl font-bold text-olive/15">02</span>
+          <h3 class="font-serif text-2xl font-bold text-olive mt-2">Konfirmasi & Slot PO</h3>
+          <p class="text-sm text-olive-muted mt-2 leading-relaxed">
+            Kirim rincian pesanan via WhatsApp. Admin mengonfirmasi ketersediaan kuota produksi dan detail kartu ucapan.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative p-7 rounded-3xl bg-cream-sand/70 border border-cream-warm hover:border-olive/30 transition-all">
+          <span class="font-serif text-5xl font-bold text-olive/15">03</span>
+          <h3 class="font-serif text-2xl font-bold text-olive mt-2">Fresh Baking H-1</h3>
+          <p class="text-sm text-olive-muted mt-2 leading-relaxed">
+            Tim dapur Labites memanggang pesanan Anda H-1 sebelum jadwal kirim dan melakukan pengecekan kualitas & segel toples.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="relative p-7 rounded-3xl bg-cream-sand/70 border border-cream-warm hover:border-olive/30 transition-all">
+          <span class="font-serif text-5xl font-bold text-olive/15">04</span>
+          <h3 class="font-serif text-2xl font-bold text-olive mt-2">Pengiriman Aman</h3>
+          <p class="text-sm text-olive-muted mt-2 leading-relaxed">
+            Dikirim menggunakan kurir instan/sameday (area Jabodetabek) atau kemasan double bubble-wrap untuk luar kota.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. CORPORATE & CUSTOM HAMPERS BANNER ==================== -->
+  <section id="kemitraan" class="py-16 sm:py-24 bg-olive text-cream relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+      <div class="rounded-3xl bg-olive-dark/90 border border-pistachio/25 p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-2xl">
+        
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-pistachio/15 text-pistachio text-xs font-semibold tracking-wider uppercase">
+            Corporate & Event Gifting
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-cream leading-tight">
+            Hampers Eksklusif untuk Klien, Perusahaan & Acara Spesial.
+          </h2>
+          <p class="text-cream/80 text-sm sm:text-base leading-relaxed">
+            Rayakan momen Idul Fitri, Natal, Tahun Baru, *wedding souvenir*, maupun apresiasi klien bisnis dengan paket hampers Labites yang dapat dikustomisasi logo perusahaan, warna pita, dan kartu ucapan personal.
+          </p>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-pistachio pt-1">
+            <li class="flex items-center gap-2">
+              <span>✓</span> Harga khusus pemesanan > 15 box
+            </li>
+            <li class="flex items-center gap-2">
+              <span>✓</span> Custom greeting card & sleeve logo
+            </li>
+            <li class="flex items-center gap-2">
+              <span>✓</span> Pengiriman multi-alamat terjadwal
+            </li>
+            <li class="flex items-center gap-2">
+              <span>✓</span> Pilihan isi toples fleksibel
+            </li>
+          </ul>
+          <div class="pt-3">
+            <button
+              onclick="openCorporateInquiry()"
+              class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-pistachio text-olive-dark font-semibold text-sm hover:bg-pistachio-hover transition-all shadow-lg"
+            >
+              <span>Konsultasi Hampers Custom</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-pistachio/25 shadow-xl">
+            <img
+              src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=800&q=85"
+              onerror="this.src='https://placehold.co/600x450/2A351E/D5E288?text=Corporate+Hampers+Labites'"
+              alt="Corporate Hampers Labites"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. TESTIMONI PELANGGAN ==================== -->
+  <section id="testimoni" class="py-20 sm:py-28 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-olive-muted">Cerita Manis</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-olive mt-2">
+            Kata Mereka Tentang Labites
+          </h2>
+        </div>
+        <p class="text-sm text-olive-muted max-w-md">
+          Kepercayaan pelanggan setia dan penerima hampers yang merasakan hangatnya setiap sajian Labites.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <!-- Review 1 -->
+        <div class="p-8 rounded-3xl bg-cream-sand/75 border border-cream-warm flex flex-col justify-between">
+          <div>
+            <div class="text-olive text-sm tracking-widest mb-4">★★★★★</div>
+            <p class="font-serif italic text-xl text-olive leading-relaxed">
+              "Nastar Wisman Labites beneran lumer di mulut, selai nanasnya wangi banget dan nggak kemanisan. Kemasan hampers-nya juga mewah, klien kantor suka semua."
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-cream-warm flex items-center justify-between">
+            <div>
+              <p class="font-semibold text-sm text-olive">Nadia Kusuma</p>
+              <p class="text-xs text-olive-muted">Repeat Order • Jakarta Selatan</p>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-olive/10 text-olive font-medium">Verified PO</span>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="p-8 rounded-3xl bg-cream-sand/75 border border-cream-warm flex flex-col justify-between">
+          <div>
+            <div class="text-olive text-sm tracking-widest mb-4">★★★★★</div>
+            <p class="font-serif italic text-xl text-olive leading-relaxed">
+              "Strawberry Cheesecake dan Thumbprint Cookies-nya juara! Kelihatan banget pakai bahan premium dan baru dibikin karena pas sampai masih wangi butter."
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-cream-warm flex items-center justify-between">
+            <div>
+              <p class="font-semibold text-sm text-olive">Dimas Pratama</p>
+              <p class="text-xs text-olive-muted">Pesanan Dessert & Cookies • Bintaro</p>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-olive/10 text-olive font-medium">Verified PO</span>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="p-8 rounded-3xl bg-cream-sand/75 border border-cream-warm flex flex-col justify-between">
+          <div>
+            <div class="text-olive text-sm tracking-widest mb-4">★★★★★</div>
+            <p class="font-serif italic text-xl text-olive leading-relaxed">
+              "Pesan 25 box Royal Hamper untuk hantaran Lebaran keluarga dan relasi. Adminnya komunikatif, kartu ucapannya rapi banget, pengiriman tepat waktu."
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-cream-warm flex items-center justify-between">
+            <div>
+              <p class="font-semibold text-sm text-olive">Clarissa Wijaya</p>
+              <p class="text-xs text-olive-muted">Hampers Lebaran • Jakarta Pusat</p>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-olive/10 text-olive font-medium">Verified PO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. LUXURY FOOTER ==================== -->
+  <footer class="bg-olive-dark text-cream/85 pt-16 pb-10 border-t border-pistachio/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-pistachio/15">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-5 space-y-4">
+          <svg class="h-12 w-auto" viewBox="0 0 265 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="2" y="42" fill="#D5E288" font-family="Georgia, serif" font-weight="900" font-size="42" letter-spacing="2.5">LABITES</text>
+            <circle cx="3.5" cy="24" r="4.2" fill="#1E2615"/>
+            <circle cx="3.5" cy="31" r="4.2" fill="#1E2615"/>
+            <circle cx="238" cy="14" r="6.5" stroke="#D5E288" stroke-width="1.4"/>
+            <text x="234.8" y="17.2" fill="#D5E288" font-family="sans-serif" font-weight="700" font-size="9">R</text>
+            <line x1="2" y1="49" x2="230" y2="49" stroke="#D5E288" stroke-width="1.8"/>
+            <text x="142" y="62" fill="#D5E288" font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="9.5" letter-spacing="2.8">BITE THE JOY</text>
+          </svg>
+          <p class="text-sm text-cream/70 max-w-sm leading-relaxed">
+            Artisanal bakery spesialis kue kering premium, dessert homemade, dan hampers eksklusif berbasis Pre-Order. Dipanggang segar untuk merayakan setiap momen manis Anda.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-serif text-xl font-semibold text-pistachio">Navigasi</h4>
+          <ul class="space-y-2 text-sm text-cream/75">
+            <li><a href="#beranda" class="hover:text-pistachio transition-colors">Beranda</a></li>
+            <li><a href="#tentang" class="hover:text-pistachio transition-colors">Tentang Labites</a></li>
+            <li><a href="#katalog" class="hover:text-pistachio transition-colors">Katalog & Hampers</a></li>
+            <li><a href="#alur-po" class="hover:text-pistachio transition-colors">Cara Pre-Order</a></li>
+            <li><a href="#kemitraan" class="hover:text-pistachio transition-colors">Corporate Hampers</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Kitchen Info -->
+        <div class="lg:col-span-4 space-y-3">
+          <h4 class="font-serif text-xl font-semibold text-pistachio">Dapur & Pemesanan</h4>
+          <ul class="space-y-2.5 text-sm text-cream/75">
+            <li>📍 Dapur Produksi: Jakarta Selatan & Sekitarnya</li>
+            <li>📱 WhatsApp PO: +62 812-8899-2026</li>
+            <li>📸 Instagram: @labites.id</li>
+            <li>🕒 Jadwal Pengiriman PO: Selasa, Kamis & Sabtu</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-cream/55 gap-4">
+        <p>© 2026 LABITES — Bite The Joy. All Rights Reserved.</p>
+        <p>Handcrafted with Premium Ingredients • Made Fresh by Pre-Order</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER PRE-ORDER CART DRAWER ==================== -->
+  <div id="cart-overlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 h-[100dvh] max-h-[100dvh] w-full max-w-md bg-cream text-charcoal z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col overflow-hidden shadow-2xl"
+    aria-label="Keranjang Pre-Order Labites"
+  >
+    <!-- Drawer Header -->
+    <div class="shrink-0 px-6 py-5 bg-olive text-cream flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-2xl font-semibold text-pistachio">Keranjang Pre-Order</h3>
+        <p class="text-xs text-cream/75">Atur pesanan & kirim otomatis ke WhatsApp</p>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="p-2 rounded-full hover:bg-olive-light text-pistachio" aria-label="Tutup Keranjang">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Scrollable cart body: items, checkout form, subtotal, and CTA stay in one flow. -->
+    <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+    <!-- Cart Items Container -->
+    <div id="cart-items-container" class="p-6 space-y-4">
+      <!-- Dynamically populated -->
+    </div>
+
+    <!-- Order Options & Checkout Footer -->
+    <div class="shrink-0 p-6 bg-cream-sand border-t border-cream-warm space-y-4">
+      <div class="grid grid-cols-1 gap-3">
+        <div>
+          <label for="po-date" class="block text-xs font-semibold text-olive mb-1">Pilih Tanggal / Batch Pengiriman</label>
+          <input
+            type="date"
+            id="po-date"
+            class="w-full px-3.5 py-2 rounded-xl bg-cream border border-cream-warm text-sm text-charcoal focus:outline-none focus:border-olive"
+          />
+        </div>
+        <div>
+          <label for="gift-note" class="block text-xs font-semibold text-olive mb-1">Catatan / Isi Kartu Ucapan (Opsional)</label>
+          <input
+            type="text"
+            id="gift-note"
+            placeholder="Contoh: To: Ibu Rina, From: Keluarga Andi"
+            class="w-full px-3.5 py-2 rounded-xl bg-cream border border-cream-warm text-sm text-charcoal focus:outline-none focus:border-olive"
+          />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t border-cream-warm">
+        <span class="text-sm font-medium text-olive-muted">Estimasi Subtotal</span>
+        <span id="cart-subtotal" class="font-serif text-2xl font-bold text-olive">Rp 0</span>
+      </div>
+
+      <button
+        onclick="checkoutWhatsApp()"
+        class="w-full py-3.5 px-6 rounded-full bg-olive text-pistachio font-semibold text-sm hover:bg-olive-dark transition-all flex items-center justify-center gap-2 shadow-lg"
+      >
+        <span>Kirim Pesanan via WhatsApp</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </button>
+    </div>
+    </div>
+  </aside>
+
+  <!-- ==================== TOAST NOTIFICATION (Replaces alert()) ==================== -->
+  <div
+    id="toast-notification"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-olive-dark text-pistachio text-xs sm:text-sm font-medium shadow-2xl border border-pistachio/30 opacity-0 pointer-events-none transition-all duration-300"
+  >
+    Produk ditambahkan ke keranjang PO!
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // Curated Labites Product Catalog Data
+    const products = [
+      {
+        id: 'nastar-wisman',
+        name: 'Nastar Wisman Klasik',
+        category: 'Kue Kering',
+        weight: 'Toples Kaca 350gr',
+        price: 135000,
+        badge: 'Best Seller',
+        description: 'Adonan butter Wisman lembut dengan isian selai nanas madu homemade yang legit dan harum cengkeh.',
+        image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=85',
+      },
+      {
+        id: 'strawberry-thumbprint',
+        name: 'Strawberry Thumbprint Cookies',
+        category: 'Kue Kering',
+        weight: 'Toples Kaca 320gr',
+        price: 120000,
+        badge: 'Signature',
+        description: 'Kue kering renyah berbalut kacang almond cincang dengan topping selai stroberi segar buatan dapur Labites.',
+        image: 'https://images.unsplash.com/photo-1618923850107-d1a234d7a73a?auto=format&fit=crop&w=800&q=85',
+      },
+      {
+        id: 'matcha-almond-sable',
+        name: 'Matcha Almond Sablé',
+        category: 'Kue Kering',
+        weight: 'Toples Kaca 300gr',
+        price: 130000,
+        badge: 'Artisan Pick',
+        description: 'Perpaduan Uji Matcha autentik Jepang dengan gurihnya irisan almond panggang dan mentega Prancis.',
+        image: 'https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=800&q=85',
+      },
+      {
+        id: 'strawberry-cheesecake',
+        name: 'Strawberry Jam Basque Cheesecake',
+        category: 'Dessert',
+        weight: 'Whole Ø 16 cm',
+        price: 185000,
+        badge: 'Fresh Chilled',
+        description: 'Creamy burnt cheesecake lembut di bagian dalam, disajikan dengan siraman compote stroberi asam-manis.',
+        image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=85',
+      },
+      {
+        id: 'royal-celebration-hamper',
+        name: 'Signature Royal Celebration Hamper',
+        category: 'Hampers',
+        weight: '3 Jar Cookies + Hardbox',
+        price: 425000,
+        badge: 'Most Gifted',
+        description: 'Paket bingkisan mewah berisi 3 toples cookies pilihan dalam rigid box olive-gold, pita satin, dan kartu ucapan.',
+        image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=85',
+      },
+      {
+        id: 'petite-joy-giftbox',
+        name: 'Petite Joy Gift Box',
+        category: 'Hampers',
+        weight: '2 Jar Cookies + Greeting Card',
+        price: 265000,
+        badge: 'Gift Favorite',
+        description: 'Hantaran manis berisi 2 varian kue kering favorit dalam kemasan eksklusif bertali pita elegan.',
+        image: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=800&q=85',
+      },
+    ];
+
+    // Cart State
+    let cart = [];
+    let currentCategory = 'Semua';
+
+    // Format Rupiah Currency
+    function formatIDR(amount) {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0,
+      }).format(amount);
+    }
+
+    // Show Toast Notification
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2600);
+    }
+
+    // Render Product Cards
+    function renderProducts(category = 'Semua') {
+      const grid = document.getElementById('product-grid');
+      const filtered = category === 'Semua'
+        ? products
+        : products.filter((item) => item.category === category);
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="product-card bg-cream rounded-3xl overflow-hidden border border-cream-warm shadow-card flex flex-col justify-between transition-all hover:shadow-editorial">
+            <div>
+              <!-- Image Container -->
+              <div class="relative aspect-[4/3] overflow-hidden bg-cream-sand">
+                <img
+                  src="${item.image}"
+                  onerror="this.src='https://placehold.co/600x450/F1ECE1/2A351E?text=${encodeURIComponent(item.name)}'"
+                  alt="${item.name}"
+                  class="product-card-img w-full h-full object-cover"
+                />
+                <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-olive text-pistachio text-[11px] font-semibold tracking-wide shadow-sm">
+                    ${item.badge}
+                  </span>
+                </div>
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-cream/90 backdrop-blur-xs text-olive text-[11px] font-medium">
+                  ${item.weight}
+                </span>
+              </div>
+
+              <!-- Details -->
+              <div class="p-6">
+                <p class="text-[11px] font-bold uppercase tracking-widest text-olive-muted">${item.category}</p>
+                <h3 class="font-serif text-2xl font-bold text-olive mt-1">${item.name}</h3>
+                <p class="text-sm text-olive-muted mt-2 leading-relaxed line-clamp-2">${item.description}</p>
+              </div>
+            </div>
+
+            <!-- Price & Add to PO Cart Button -->
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] text-olive-muted">Harga Pre-Order</p>
+                <p class="font-serif text-2xl font-bold text-olive">${formatIDR(item.price)}</p>
+              </div>
+              <button
+                onclick="addToCart('${item.id}')"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-olive text-pistachio text-xs font-semibold hover:bg-olive-dark active:scale-95 transition-all shadow-sm"
+              >
+                <span>+ Tambah PO</span>
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    // Filter Category Tabs
+    function filterProducts(category) {
+      currentCategory = category;
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        if (btn.dataset.category === category) {
+          btn.classList.remove('bg-cream', 'text-olive', 'border', 'border-cream-warm');
+          btn.classList.add('bg-olive', 'text-pistachio', 'shadow-sm');
+        } else {
+          btn.classList.remove('bg-olive', 'text-pistachio', 'shadow-sm');
+          btn.classList.add('bg-cream', 'text-olive', 'border', 'border-cream-warm');
+        }
+      });
+      renderProducts(category);
+    }
+
+    // Add Item to Cart
+    function addToCart(productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      updateCartUI();
+      showToast(`"${product.name}" ditambahkan ke keranjang PO`);
+    }
+
+    // Change Item Quantity
+    function updateQuantity(productId, delta) {
+      const index = cart.findIndex((item) => item.id === productId);
+      if (index === -1) return;
+
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    // Update Cart Badge & Drawer Content
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const container = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      badge.textContent = totalQty;
+      subtotalEl.textContent = formatIDR(subtotal);
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-full bg-cream-sand flex items-center justify-center text-olive mb-4">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <p class="font-serif text-2xl font-semibold text-olive">Keranjang PO Masih Kosong</p>
+            <p class="text-xs text-olive-muted mt-1 max-w-xs">
+              Pilih kue kering, cheesecake, atau paket hampers dari katalog untuk mulai pemesanan Pre-Order.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-cream-sand/80 border border-cream-warm">
+            <img
+              src="${item.image}"
+              alt="${item.name}"
+              class="w-16 h-16 rounded-xl object-cover shrink-0"
+            />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif text-lg font-bold text-olive truncate">${item.name}</h4>
+              <p class="text-xs text-olive-muted">${formatIDR(item.price)} / pcs</p>
+              <div class="flex items-center gap-2.5 mt-2">
+                <button
+                  onclick="updateQuantity('${item.id}', -1)"
+                  class="w-6 h-6 rounded-full bg-cream border border-cream-warm text-olive font-bold text-xs flex items-center justify-center hover:bg-olive hover:text-pistachio"
+                >-</button>
+                <span class="text-xs font-bold text-olive min-w-[16px] text-center">${item.qty}</span>
+                <button
+                  onclick="updateQuantity('${item.id}', 1)"
+                  class="w-6 h-6 rounded-full bg-cream border border-cream-warm text-olive font-bold text-xs flex items-center justify-center hover:bg-olive hover:text-pistachio"
+                >+</button>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="font-semibold text-sm text-olive">${formatIDR(item.price * item.qty)}</p>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // Toggle Slide-Over Cart Drawer
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const overlay = document.getElementById('cart-overlay');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    // Toggle Mobile Nav
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Generate Formatted WhatsApp Order Summary
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        showToast('Silakan pilih minimal 1 produk di katalog terlebih dahulu.');
+        return;
+      }
+
+      const poDate = document.getElementById('po-date').value || 'Batch terdekat';
+      const giftNote = document.getElementById('gift-note').value.trim();
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      let message = `Halo *LABITES*! Saya ingin melakukan pemesanan *Pre-Order*:\n\n`;
+      cart.forEach((item, idx) => {
+        message += `${idx + 1}. *${item.name}* (${item.qty}x) — ${formatIDR(item.price * item.qty)}\n`;
+      });
+      message += `\n*Estimasi Total:* ${formatIDR(subtotal)}`;
+      message += `\n*Target Kirim / Batch:* ${poDate}`;
+      if (giftNote) {
+        message += `\n*Catatan / Kartu Ucapan:* ${giftNote}`;
+      }
+      message += `\n\nMohon info ketersediaan slot PO dan rekening pembayarannya. Terima kasih!`;
+
+      const phone = '6281288992026';
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Corporate Hampers Inquiry Helper
+    function openCorporateInquiry() {
+      const message =
+        'Halo *LABITES*! Saya tertarik untuk konsultasi pemesanan *Corporate / Custom Hampers* (jumlah box, pilihan isi cookies, dan custom kartu ucapan). Boleh minta katalog lengkapnya?';
+      const phone = '6281288992026';
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Set default PO date to 2 days ahead & initialize UI
+    window.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('po-date');
+      if (dateInput) {
+        const nextDate = new Date();
+        nextDate.setDate(nextDate.getDate() + 2);
+        dateInput.value = nextDate.toISOString().split('T')[0];
+      }
+      renderProducts('Semua');
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>

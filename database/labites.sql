@@ -11,7 +11,9 @@ SET FOREIGN_KEY_CHECKS = 0;
 
 DROP TABLE IF EXISTS `order_items`;
 DROP TABLE IF EXISTS `orders`;
+DROP TABLE IF EXISTS `payment_settings`;
 DROP TABLE IF EXISTS `products`;
+DROP TABLE IF EXISTS `categories`;
 DROP TABLE IF EXISTS `admins`;
 
 SET FOREIGN_KEY_CHECKS = 1;
@@ -26,20 +28,37 @@ CREATE TABLE `admins` (
     UNIQUE KEY `uq_admins_username` (`username`)
 ) ENGINE=InnoDB;
 
+CREATE TABLE `categories` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `nama` VARCHAR(100) NOT NULL,
+    `slug` VARCHAR(100) NOT NULL,
+    `deskripsi` VARCHAR(255) NULL,
+    `aktif` TINYINT(1) NOT NULL DEFAULT 1,
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_categories_nama` (`nama`),
+    UNIQUE KEY `uq_categories_slug` (`slug`)
+) ENGINE=InnoDB;
+
 CREATE TABLE `products` (
     `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
     `nama` VARCHAR(150) NOT NULL,
-    `kategori` ENUM('kue_kering', 'dessert', 'hampers') NOT NULL,
+    `category_id` INT UNSIGNED NOT NULL,
+    `kategori` VARCHAR(100) NULL,
+    `berat_varian` VARCHAR(100) NULL,
+    `badge` VARCHAR(80) NULL,
     `harga` DECIMAL(12,2) UNSIGNED NOT NULL DEFAULT 0.00,
     `deskripsi` TEXT NULL,
     `gambar` VARCHAR(255) NULL,
     `status_po` ENUM('tersedia', 'tutup') NOT NULL DEFAULT 'tersedia',
+    `aktif` TINYINT(1) NOT NULL DEFAULT 1,
     `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
-    KEY `idx_products_kategori` (`kategori`),
+    KEY `idx_products_category_id` (`category_id`),
     KEY `idx_products_status_po` (`status_po`),
-    CONSTRAINT `chk_products_harga` CHECK (`harga` >= 0)
+    CONSTRAINT `chk_products_harga` CHECK (`harga` >= 0),
+    CONSTRAINT `fk_products_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
 CREATE TABLE `orders` (
@@ -47,9 +66,12 @@ CREATE TABLE `orders` (
     `kode_pesanan` VARCHAR(30) NOT NULL,
     `nama_pelanggan` VARCHAR(120) NOT NULL,
     `no_wa` VARCHAR(25) NOT NULL,
+    `alamat_pengiriman` TEXT NOT NULL,
     `catatan` TEXT NULL,
     `total_harga` DECIMAL(12,2) UNSIGNED NOT NULL DEFAULT 0.00,
     `status_pesanan` ENUM('menunggu', 'diproses', 'selesai', 'dibatalkan') NOT NULL DEFAULT 'menunggu',
+    `status_pembayaran` ENUM('belum_bayar', 'menunggu_verifikasi', 'terverifikasi', 'ditolak') NOT NULL DEFAULT 'belum_bayar',
+    `bukti_pembayaran` VARCHAR(255) NULL,
     `tanggal_pesan` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     UNIQUE KEY `uq_orders_kode_pesanan` (`kode_pesanan`),
@@ -57,6 +79,19 @@ CREATE TABLE `orders` (
     KEY `idx_orders_tanggal_pesan` (`tanggal_pesan`),
     CONSTRAINT `chk_orders_total_harga` CHECK (`total_harga` >= 0)
 ) ENGINE=InnoDB;
+
+CREATE TABLE `payment_settings` (
+    `id` TINYINT UNSIGNED NOT NULL DEFAULT 1,
+    `nama_bank` VARCHAR(100) NULL,
+    `nomor_rekening` VARCHAR(100) NULL,
+    `atas_nama` VARCHAR(120) NULL,
+    `qris_image` VARCHAR(255) NULL,
+    `catatan` TEXT NULL,
+    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`)
+) ENGINE=InnoDB;
+
+INSERT INTO `payment_settings` (`id`) VALUES (1);
 
 CREATE TABLE `order_items` (
     `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -82,10 +117,15 @@ CREATE TABLE `order_items` (
 INSERT INTO `admins` (`nama`, `username`, `password`) VALUES
 ('Administrator Labites', 'admin', '$2y$10$bFi0kSlUXRqXoMQMV6uI4uc84V4R0tIliORFGEovgRHBFIzwK7K9i');
 
-INSERT INTO `products` (`nama`, `kategori`, `harga`, `deskripsi`, `gambar`, `status_po`) VALUES
-('Nastar Butter', 'kue_kering', 85000.00, 'Nastar lembut dengan selai nanas homemade dalam toples 500 gram.', 'nastar-butter.jpg', 'tersedia'),
-('Cookies Cokelat Almond', 'kue_kering', 90000.00, 'Cookies renyah dengan dark chocolate dan almond panggang.', 'cookies-cokelat-almond.jpg', 'tersedia'),
-('Matcha Dessert Box', 'dessert', 55000.00, 'Dessert box matcha creamy dengan crumble dan lapisan sponge.', 'matcha-dessert-box.jpg', 'tersedia'),
-('Tiramisu Cup', 'dessert', 45000.00, 'Tiramisu lembut dalam cup, cocok untuk hadiah atau acara kecil.', 'tiramisu-cup.jpg', 'tersedia'),
-('Hampers Sweet Celebration', 'hampers', 275000.00, 'Paket hampers berisi cookies, dessert cup, kartu ucapan, dan pita.', 'hampers-sweet-celebration.jpg', 'tersedia'),
-('Hampers Lebaran Premium', 'hampers', 350000.00, 'Hampers premium berisi tiga varian kue kering dan kemasan eksklusif.', 'hampers-lebaran-premium.jpg', 'tutup');
+INSERT INTO `categories` (`nama`, `slug`, `deskripsi`) VALUES
+('Kue Kering', 'kue_kering', 'Cookies artisan dan kue kering premium.'),
+('Dessert', 'dessert', 'Dessert homemade yang dibuat fresh.'),
+('Hampers', 'hampers', 'Paket bingkisan manis untuk berbagai momen.');
+
+INSERT INTO `products` (`nama`, `category_id`, `kategori`, `berat_varian`, `badge`, `harga`, `deskripsi`, `gambar`, `status_po`) VALUES
+('Nastar Butter', 1, 'kue_kering', 'Toples 500 gram', 'Best Seller', 85000.00, 'Nastar lembut dengan selai nanas homemade dalam toples 500 gram.', 'nastar-butter.jpg', 'tersedia'),
+('Cookies Cokelat Almond', 1, 'kue_kering', 'Toples 500 gram', 'Signature', 90000.00, 'Cookies renyah dengan dark chocolate dan almond panggang.', 'cookies-cokelat-almond.jpg', 'tersedia'),
+('Matcha Dessert Box', 2, 'dessert', 'Dessert Box', 'Fresh Chilled', 55000.00, 'Dessert box matcha creamy dengan crumble dan lapisan sponge.', 'matcha-dessert-box.jpg', 'tersedia'),
+('Tiramisu Cup', 2, 'dessert', 'Cup', 'Fresh Chilled', 45000.00, 'Tiramisu lembut dalam cup, cocok untuk hadiah atau acara kecil.', 'tiramisu-cup.jpg', 'tersedia'),
+('Hampers Sweet Celebration', 3, 'hampers', '3 Jar + Hardbox', 'Most Gifted', 275000.00, 'Paket hampers berisi cookies, dessert cup, kartu ucapan, dan pita.', 'hampers-sweet-celebration.jpg', 'tersedia'),
+('Hampers Lebaran Premium', 3, 'hampers', '3 Jar + Hardbox', 'Premium Gift', 350000.00, 'Hampers premium berisi tiga varian kue kering dan kemasan eksklusif.', 'hampers-lebaran-premium.jpg', 'tutup');

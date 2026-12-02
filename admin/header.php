@@ -16,6 +16,7 @@ unset($_SESSION['admin_flash']);
         <a class="<?= ($activePage ?? '') === 'categories' ? 'active' : '' ?>" href="categories.php">▦ <span>Kategori</span></a>
         <a class="<?= ($activePage ?? '') === 'orders' ? 'active' : '' ?>" href="orders.php">◌ <span>Pesanan</span></a>
         <a class="<?= ($activePage ?? '') === 'payment-settings' ? 'active' : '' ?>" href="payment-settings.php">$ <span>Pembayaran</span></a>
+        <a class="<?= ($activePage ?? '') === 'resellers' ? 'active' : '' ?>" href="resellers.php">◉ <span>Reseller</span></a>
     </nav>
     <a class="store-link" href="../index.php">↗ Lihat toko</a>
     <a class="logout" href="logout.php">Keluar</a>

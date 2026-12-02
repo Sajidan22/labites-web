@@ -9,7 +9,7 @@ function payment_money(float|int|string $value): string { return 'Rp ' . number_
 $code = trim((string) ($_GET['code'] ?? ''));
 $order = null;
 if ($code !== '') {
-    $statement = $conn->prepare('SELECT id,kode_pesanan,nama_pelanggan,no_wa,alamat_pengiriman,catatan,total_harga,status_pembayaran,bukti_pembayaran FROM orders WHERE kode_pesanan=? LIMIT 1');
+    $statement = $conn->prepare('SELECT o.id,o.kode_pesanan,o.nama_pelanggan,o.no_wa,o.alamat_pengiriman,o.catatan,o.total_harga,o.status_pembayaran,o.bukti_pembayaran,o.tipe_pesanan,r.nama_reseller FROM orders o LEFT JOIN resellers r ON r.id=o.reseller_id WHERE o.kode_pesanan=? LIMIT 1');
     $statement->bind_param('s', $code); $statement->execute(); $order = $statement->get_result()->fetch_assoc(); $statement->close();
 }
 $settings = $conn->query('SELECT nama_bank,nomor_rekening,atas_nama,qris_image,catatan FROM payment_settings WHERE id=1 LIMIT 1')->fetch_assoc() ?: [];

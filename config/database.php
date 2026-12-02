@@ -46,6 +46,30 @@ function ensure_payment_schema(mysqli $conn): void
     if (!isset($columns['alamat_pengiriman'])) $conn->query("ALTER TABLE orders ADD COLUMN alamat_pengiriman TEXT NULL AFTER no_wa");
     if (!isset($columns['status_pembayaran'])) $conn->query("ALTER TABLE orders ADD COLUMN status_pembayaran ENUM('belum_bayar','menunggu_verifikasi','terverifikasi','ditolak') NOT NULL DEFAULT 'belum_bayar' AFTER status_pesanan");
     if (!isset($columns['bukti_pembayaran'])) $conn->query("ALTER TABLE orders ADD COLUMN bukti_pembayaran VARCHAR(255) NULL AFTER status_pembayaran");
+
+    $conn->query("CREATE TABLE IF NOT EXISTS resellers (
+        id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+        nama_reseller VARCHAR(120) NOT NULL,
+        kode_reseller VARCHAR(50) NOT NULL,
+        no_wa VARCHAR(25) NOT NULL,
+        alamat_default TEXT NULL,
+        password_hash VARCHAR(255) NOT NULL,
+        status_aktif TINYINT(1) NOT NULL DEFAULT 1,
+        catatan TEXT NULL,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (id), UNIQUE KEY uq_resellers_kode (kode_reseller), KEY idx_resellers_status (status_aktif)
+    ) ENGINE=InnoDB");
+
+    $productColumns = [];
+    $result = $conn->query('SHOW COLUMNS FROM products');
+    while ($column = $result->fetch_assoc()) $productColumns[$column['Field']] = true;
+    if (!isset($productColumns['harga_reseller'])) $conn->query("ALTER TABLE products ADD COLUMN harga_reseller DECIMAL(12,2) UNSIGNED NULL AFTER harga");
+
+    $orderColumns = [];
+    $result = $conn->query('SHOW COLUMNS FROM orders');
+    while ($column = $result->fetch_assoc()) $orderColumns[$column['Field']] = true;
+    if (!isset($orderColumns['tipe_pesanan'])) $conn->query("ALTER TABLE orders ADD COLUMN tipe_pesanan ENUM('customer','reseller') NOT NULL DEFAULT 'customer' AFTER status_pesanan");
+    if (!isset($orderColumns['reseller_id'])) $conn->query("ALTER TABLE orders ADD COLUMN reseller_id INT UNSIGNED NULL AFTER tipe_pesanan");
 }
 
 ensure_payment_schema($conn);

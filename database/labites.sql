@@ -12,6 +12,7 @@ SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS `order_items`;
 DROP TABLE IF EXISTS `orders`;
 DROP TABLE IF EXISTS `payment_settings`;
+DROP TABLE IF EXISTS `resellers`;
 DROP TABLE IF EXISTS `products`;
 DROP TABLE IF EXISTS `categories`;
 DROP TABLE IF EXISTS `admins`;
@@ -48,6 +49,7 @@ CREATE TABLE `products` (
     `berat_varian` VARCHAR(100) NULL,
     `badge` VARCHAR(80) NULL,
     `harga` DECIMAL(12,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `harga_reseller` DECIMAL(12,2) UNSIGNED NULL,
     `deskripsi` TEXT NULL,
     `gambar` VARCHAR(255) NULL,
     `status_po` ENUM('tersedia', 'tutup') NOT NULL DEFAULT 'tersedia',
@@ -61,6 +63,21 @@ CREATE TABLE `products` (
     CONSTRAINT `fk_products_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
+CREATE TABLE `resellers` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `nama_reseller` VARCHAR(120) NOT NULL,
+    `kode_reseller` VARCHAR(50) NOT NULL,
+    `no_wa` VARCHAR(25) NOT NULL,
+    `alamat_default` TEXT NULL,
+    `password_hash` VARCHAR(255) NOT NULL,
+    `status_aktif` TINYINT(1) NOT NULL DEFAULT 1,
+    `catatan` TEXT NULL,
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_resellers_kode` (`kode_reseller`),
+    KEY `idx_resellers_status` (`status_aktif`)
+) ENGINE=InnoDB;
+
 CREATE TABLE `orders` (
     `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
     `kode_pesanan` VARCHAR(30) NOT NULL,
@@ -70,6 +87,8 @@ CREATE TABLE `orders` (
     `catatan` TEXT NULL,
     `total_harga` DECIMAL(12,2) UNSIGNED NOT NULL DEFAULT 0.00,
     `status_pesanan` ENUM('menunggu', 'diproses', 'selesai', 'dibatalkan') NOT NULL DEFAULT 'menunggu',
+    `tipe_pesanan` ENUM('customer', 'reseller') NOT NULL DEFAULT 'customer',
+    `reseller_id` INT UNSIGNED NULL,
     `status_pembayaran` ENUM('belum_bayar', 'menunggu_verifikasi', 'terverifikasi', 'ditolak') NOT NULL DEFAULT 'belum_bayar',
     `bukti_pembayaran` VARCHAR(255) NULL,
     `tanggal_pesan` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -77,6 +96,9 @@ CREATE TABLE `orders` (
     UNIQUE KEY `uq_orders_kode_pesanan` (`kode_pesanan`),
     KEY `idx_orders_status_pesanan` (`status_pesanan`),
     KEY `idx_orders_tanggal_pesan` (`tanggal_pesan`),
+    KEY `idx_orders_tipe_pesanan` (`tipe_pesanan`),
+    KEY `idx_orders_reseller_id` (`reseller_id`),
+    CONSTRAINT `fk_orders_reseller` FOREIGN KEY (`reseller_id`) REFERENCES `resellers` (`id`) ON UPDATE CASCADE ON DELETE SET NULL,
     CONSTRAINT `chk_orders_total_harga` CHECK (`total_harga` >= 0)
 ) ENGINE=InnoDB;
 

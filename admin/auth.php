@@ -108,3 +108,26 @@ function save_payment_qr(array $file, ?string $oldFile = null): ?string
     if ($oldFile && is_file($directory . '/' . basename($oldFile))) unlink($directory . '/' . basename($oldFile));
     return $filename;
 }
+
+function save_storefront_image(array $file, ?string $oldFile = null): ?string
+{
+    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) return $oldFile;
+    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || ($file['size'] ?? 0) > 5 * 1024 * 1024) {
+        throw new RuntimeException('Gambar hero harus valid dan berukuran maksimal 5 MB.');
+    }
+    $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+    if (!isset($allowed[$mime]) || @getimagesize($file['tmp_name']) === false) {
+        throw new RuntimeException('Format gambar hero harus JPG, PNG, atau WEBP.');
+    }
+    $directory = __DIR__ . '/../assets/images/storefront';
+    if (!is_dir($directory) && !mkdir($directory, 0755, true)) {
+        throw new RuntimeException('Folder gambar storefront tidak dapat dibuat.');
+    }
+    $filename = 'hero-' . bin2hex(random_bytes(12)) . '.' . $allowed[$mime];
+    if (!move_uploaded_file($file['tmp_name'], $directory . '/' . $filename)) {
+        throw new RuntimeException('Gambar hero gagal disimpan.');
+    }
+    if ($oldFile && is_file($directory . '/' . basename($oldFile))) unlink($directory . '/' . basename($oldFile));
+    return $filename;
+}

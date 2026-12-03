@@ -28,6 +28,35 @@ try {
 /** Ensure the payment workflow can run on an existing installation too. */
 function ensure_payment_schema(mysqli $conn): void
 {
+    $conn->query("CREATE TABLE IF NOT EXISTS store_settings (
+        setting_key VARCHAR(80) NOT NULL,
+        setting_value TEXT NULL,
+        updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        PRIMARY KEY (setting_key)
+    ) ENGINE=InnoDB");
+    $defaultSettings = [
+        'hero_badge' => 'BATCH PRE-ORDER MINGGU INI: DIBUKA',
+        'hero_title' => 'Baked Fresh to Order,|Crafted with Joy.',
+        'hero_description' => 'Koleksi kue kering artisan, dessert premium, dan hampers eksklusif yang dipanggang khusus sesuai pesanan Anda. Tanpa stok lama, hanya keharuman mentega pilihan di setiap gigitan.',
+        'preorder_notice' => 'Fresh baked by pre-order untuk setiap momen manis Anda.',
+        'about_title' => 'Kehangatan Dapur Rumah dengan Standar Kualitas Butik.',
+        'about_description' => 'Berawal dari kecintaan meracik kue kering dan dessert untuk orang terdekat, Labites hadir dengan filosofi sederhana: kue terbaik adalah kue yang baru saja keluar dari oven saat dipesan. Kami menerapkan sistem Pre-Order secara eksklusif dengan bahan pilihan dan kemasan elegan untuk hantaran berkesan.',
+        'operational_info' => 'Dapur Produksi: Jakarta Selatan & Sekitarnya',
+        'whatsapp' => '+62 812-8899-2026',
+        'store_address' => 'Jakarta Selatan & Sekitarnya',
+        'store_hours' => 'Jadwal Pengiriman PO: Selasa, Kamis & Sabtu',
+        'footer_description' => 'Artisanal bakery spesialis kue kering premium, dessert homemade, dan hampers eksklusif berbasis Pre-Order. Dipanggang segar untuk merayakan setiap momen manis Anda.',
+        'hero_image' => '',
+        'hero_layout' => 'split',
+        'catalog_columns' => '3',
+        'show_announcement' => '1',
+        'show_operations' => '1',
+        'color_preset' => 'labites'
+    ];
+    $settingStatement = $conn->prepare('INSERT IGNORE INTO store_settings (setting_key, setting_value) VALUES (?, ?)');
+    foreach ($defaultSettings as $key => $value) { $settingStatement->bind_param('ss', $key, $value); $settingStatement->execute(); }
+    $settingStatement->close();
+
     $conn->query("CREATE TABLE IF NOT EXISTS payment_settings (
         id TINYINT UNSIGNED NOT NULL DEFAULT 1,
         nama_bank VARCHAR(100) NULL,

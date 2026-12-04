@@ -15,9 +15,10 @@ unset($_SESSION['admin_flash']);
         <a class="<?= ($activePage ?? '') === 'products' ? 'active' : '' ?>" href="products.php">◇ <span>Produk</span></a>
         <a class="<?= ($activePage ?? '') === 'categories' ? 'active' : '' ?>" href="categories.php">▦ <span>Kategori</span></a>
         <a class="<?= ($activePage ?? '') === 'orders' ? 'active' : '' ?>" href="orders.php">◌ <span>Pesanan</span></a>
+        <a class="<?= ($activePage ?? '') === 'reports' ? 'active' : '' ?>" href="reports.php">▥ <span>Laporan Penjualan</span></a>
         <a class="<?= ($activePage ?? '') === 'payment-settings' ? 'active' : '' ?>" href="payment-settings.php">$ <span>Pembayaran</span></a>
         <a class="<?= ($activePage ?? '') === 'resellers' ? 'active' : '' ?>" href="resellers.php">◉ <span>Reseller</span></a>
-        <a class="<?= ($activePage ?? '') === 'storefront-settings' ? 'active' : '' ?>" href="storefront-settings.php">âœŽ <span>Konten Customer</span></a>
+        <a class="<?= ($activePage ?? '') === 'storefront-settings' ? 'active' : '' ?>" href="storefront-settings.php"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg> <span>Konten Customer</span></a>
     </nav>
     <a class="store-link" href="../index.php">↗ Lihat toko</a>
     <a class="logout" href="logout.php">Keluar</a>
